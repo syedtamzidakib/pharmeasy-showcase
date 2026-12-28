@@ -4,6 +4,12 @@ An online pharmacy website built with PHP and MySQL, made as a learning project 
 
 **Live demo:** coming soon
 
+![PharmEasy homepage with illustrated medicine packs on a green shelf](screenshots/home.png)
+
+| Dark mode | On a phone |
+|---|---|
+| <img src="screenshots/home-dark.png" width="520" alt="Homepage in dark mode"> | <img src="screenshots/category-phone.png" width="300" alt="Pain relief category on a phone"> |
+
 ## Features
 
 - Browse medicines by category
@@ -11,7 +17,9 @@ An online pharmacy website built with PHP and MySQL, made as a learning project 
 - Customer registration and login
 - Shopping cart and checkout
 - Admin dashboard for stock, orders and monthly revenue
-- Light and dark mode
+- Medicine packs drawn automatically from each medicine's name and category
+- Clear labels for low stock, out of stock and expired medicines
+- Light and dark mode, and a phone layout
 
 ## Built with
 
@@ -22,6 +30,6 @@ An online pharmacy website built with PHP and MySQL, made as a learning project 
 
 ## Status
 
-The project is in active development. Its source code is kept in a private repository, and screenshots will be added here.
+The project is in active development. Its source code is kept in a private repository.
 
 This is a student project. It does not sell real medicines and is not connected to any company with a similar name.
