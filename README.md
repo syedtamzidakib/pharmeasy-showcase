@@ -10,12 +10,18 @@ An online pharmacy website built with PHP and MySQL, made as a learning project 
 |---|---|
 | <img src="screenshots/home-dark.png" width="520" alt="Homepage in dark mode"> | <img src="screenshots/category-phone.png" width="300" alt="Pain relief category on a phone"> |
 
+| Medicine page | Order tracking |
+|---|---|
+| <img src="screenshots/medicine.png" width="520" alt="Omeprazole page with price, quantity and expiry date"> | <img src="screenshots/order-phone.png" width="300" alt="An order on a phone, showing its status and items"> |
+
 ## Features
 
 - Browse medicines by category
 - Search by medicine or company name, and sort by name or price
 - Customer registration and login
-- Shopping cart and checkout
+- A page for every medicine, with others from the same category
+- Shopping cart, and checkout with a delivery address and cash on delivery
+- "My orders" page to follow an order or cancel it before it ships
 - Admin dashboard for stock, orders and monthly revenue
 - Medicine packs drawn automatically from each medicine's name and category
 - Clear labels for low stock, out of stock and expired medicines
