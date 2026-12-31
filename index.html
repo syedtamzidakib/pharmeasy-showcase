@@ -4,40 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PharmEasy demo</title>
-<meta name="description" content="Demo of a student-built online medicine shop. Nothing is sold and orders stay in your browser.">
+<meta name="description" content="Demo of a student-built online medicine shop from Bangladesh. Nothing is sold, and orders stay in your browser.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,300..800&amp;display=swap">
-<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600;800;900&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;display=swap">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="capsule.css">
 </head>
 <body>
-<p class="demo-note">Demo: orders are pretend and stay in this browser. No medicine is sold.</p>
-<header>
-  <div class="page head">
-    <a class="logo" href="#/"><img src="logo.png" alt="PharmEasy home" width="112" height="56"></a>
-    <form id="search" role="search">
-      <input id="term" type="search" placeholder="Medicine or company" aria-label="Search medicines or companies">
-      <button>Search</button>
-    </form>
-    <nav aria-label="Main">
-      <button type="button" data-do="theme">Theme</button>
-      <a href="#/orders">My orders</a>
-      <a href="#/admin">Admin</a>
-      <a href="#/cart">Cart <b id="count">0</b></a>
-    </nav>
-  </div>
-</header>
-<main id="view" tabindex="-1"><noscript><p class="page">This demo needs JavaScript.</p></noscript></main>
-<div id="toast" role="status"></div>
+<a class="skip" href="#main">Skip to medicines</a>
+<p class="note">Student project demo. No real medicine is sold here.</p>
+<header><div class="wrap bar">
+  <a class="logo" href="#/"><img src="logo.png" alt="PharmEasy home" width="432" height="216"></a>
+  <form class="search" role="search">
+    <label class="sr" for="q">Search medicines</label>
+    <input id="q" type="search" placeholder="Brand, generic or company" autocomplete="off">
+    <button>Search</button>
+  </form>
+  <div class="who" id="who" hidden><span id="username"></span><button type="button" id="logout">Log out</button></div>
+  <nav class="links" aria-label="Main">
+    <button id="theme" type="button"></button>
+    <a href="#/orders"><span class="wide">My orders</span><span class="thin">Orders</span></a>
+    <a id="login" href="#/login">Log in</a>
+    <a class="cart" href="#/cart">Cart <b id="count">0</b><span class="sr">items</span></a>
+  </nav>
+</div></header>
+<main id="main" tabindex="-1"><noscript><p class="wrap plain">This demo needs JavaScript.</p></noscript></main>
 <footer>
-  <div class="page">
-    <strong>This is a student project. No real medicines are sold.</strong>
-    <p>Made by Akib and Armaan. Not connected to any company with a similar name. Pack pictures are drawings, not real packaging.</p>
-  </div>
+    <div class="wrap foot">
+        <div><div class="foot-logo"><img src="logo.png" alt="PharmEasy" width="432" height="216"></div><p>An online pharmacy from Bangladesh, made as a student project. No real medicine is sold, and orders are only pretend.</p></div>
+        <div><h2>Shop</h2><ul>
+            <li><a href="#/">Home</a></li>
+            <li><a href="#/all">All medicines</a></li>
+            <li><a href="#/cart">Cart</a></li>
+            <li><a href="#/orders">My orders</a></li>
+        </ul></div>
+        <div><h2>Categories</h2><ul>
+            <li><a href="#/c/Pain%20Relief">Pain Relief</a></li>
+            <li><a href="#/c/Gastrointestinal">Gastrointestinal</a></li>
+            <li><a href="#/c/Cough%20%26%20Cold">Cough &amp; Cold</a></li>
+            <li><a href="#/c/Vitamins">Vitamins</a></li>
+            <li><a href="#/c/Antibiotics">Antibiotics</a></li>
+            <li><a href="#/c/Skin%20Care">Skin Care</a></li>
+        </ul></div>
+        <div class="made"><h2>Made by</h2><ul>
+            <li><b>Akib</b><a href="https://github.com/syedtamzidakib">GitHub</a><a href="https://syedtamzidakib.netlify.app/">Portfolio</a></li>
+            <li><b>Armaan</b></li>
+        </ul><p class="team"><b>Mayer_Dowa_Coders.ltd</b><a href="https://github.com/syedtamzidakib/pharmeasy-showcase">About this project</a></p></div>
+    </div>
+    <div class="wrap legal">© 2026 PharmEasy. All rights reserved. Not connected to any company with a similar name. Pack pictures are drawings, not real packaging.</div>
 </footer>
+<div id="toast" role="status"></div>
+<script src="packs.js"></script>
 <script src="data.js"></script>
-<script src="art.js"></script>
-<script src="demo.js"></script>
+<script src="store.js"></script>
+<script src="shop.js"></script>
 </body>
 </html>
