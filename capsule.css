@@ -328,3 +328,13 @@ small { color: inherit; } td small { color: var(--soft); font-size: 14px; }
 .facts .cheaper h2 { font-size: 20px; }
 .facts .cheaper p { font-size: 16px; margin-top: 4px; }
 .cheaper a { font-weight: 700; color: var(--link); text-underline-offset: 4px; }
+
+/* Admin reports. The bars all measure one thing, so they share one colour; every value is printed. */
+.reports { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; margin-top: 44px; }
+.reports h2 { font-size: 24px; margin: 0; }
+.reports p { color: var(--soft); margin: 4px 0 0; }
+.reports ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.reports li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 7px 0; font-weight: 600; }
+.reports li i { grid-column: 1 / -1; height: 10px; min-width: 3px; margin-top: 4px; border-radius: 0 4px 4px 0; background: #007a6e; }
+.reports .late { color: #c21530; } [data-theme=dark] .reports .late { color: #ff9fae; }
+@media (max-width: 860px) { .reports { grid-template-columns: 1fr; margin-top: 32px; } }

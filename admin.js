@@ -10,6 +10,27 @@ function stockRows(s) {
       <td><button class="small" data-do="restock" data-id="${m.id}" aria-label="Add 10 ${esc(m.name)}">Add 10</button> <button class="small" data-do="hide" data-id="${m.id}" aria-label="${off ? 'Show' : 'Hide'} ${esc(m.name)}">${off ? 'Show' : 'Hide'}</button></td></tr>`;
   }).join('') || '<tr><td colspan="5">No medicine found.</td></tr>';
 }
+// Best sellers, sales by category and medicines close to their expiry date. Sales count delivered orders only.
+function reports(s) {
+  const packs = {}, money = {};
+  for (const l of s.orders.filter(o => o.status === 'Delivered').flatMap(o => o.lines)) {
+    const m = MED.get(l.id);
+    packs[m.name] = (packs[m.name] ?? 0) + l.quantity;
+    money[m.category] = (money[m.category] ?? 0) + l.quantity * l.price;
+  }
+  const bars = (title, note, data, show, most = 99) => {
+    const rows = Object.entries(data).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, most);
+    return `<section><h2>${title}</h2><p>${rows.length ? note : 'No delivered orders yet.'}</p><ul>${rows.map(([name, n]) =>
+      `<li><span>${esc(name)}</span><b>${show(n)}</b><i style="width:${(n / rows[0][1] * 100).toFixed(1)}%"></i></li>`).join('')}</ul></section>`;
+  };
+  const limit = new Date(); limit.setMonth(limit.getMonth() + 6);
+  const today = isoDate(new Date()), shelf = MEDS.filter(m => stockOf(s, m.id) > 0).sort((a, b) => a.expiry.localeCompare(b.expiry));
+  const soon = shelf.filter(m => m.expiry <= isoDate(limit)), first = shelf[0];
+  const expiring = soon.length
+    ? `<p>Within 6 months, or already expired</p><ul>${soon.slice(0, 8).map(m => `<li><span>${esc(m.name)} <small>(${s.stock[m.id]} in stock)</small></span><b${m.expiry < today ? ' class="late">Expired ' : '>'}${niceDate(m.expiry, 'short')}</b></li>`).join('')}</ul>${soon.length > 8 ? `<p>And ${soon.length - 8} more.</p>` : ''}`
+    : `<p>Nothing expires in the next 6 months.${first ? ` The first will be ${esc(first.name)}, on ${niceDate(first.expiry, 'short')}.` : ''}</p>`;
+  return `<div class="reports">${bars('Best sellers', 'Packs sold in delivered orders', packs, n => n, 5)}${bars('Sales by category', 'Money from delivered orders', money, taka)}<section><h2>Expiring soon</h2>${expiring}</section></div>`;
+}
 function draw() {
   const s = load(), shown = MEDS.filter(m => !s.hidden.includes(m.id)), months = {};
   s.orders.filter(o => o.status === 'Delivered').forEach(o => { const k = o.date.slice(0, 7); months[k] = (months[k] ?? 0) + total(o.lines); });
@@ -19,6 +40,7 @@ function draw() {
     <ul class="tiles">${tile('Medicines', shown.length, 'Shown in the shop', 'Cough & Cold')}${tile('Orders', s.orders.filter(o => o.status !== 'Cancelled').length, 'Without cancelled ones', 'Antibiotics')}${tile('Revenue', taka(revenue(s.orders)), 'Delivered orders only', 'Pain Relief')}${tile('Low stock', shown.filter(m => s.stock[m.id] <= LOW_STOCK).length, `${LOW_STOCK} or fewer left`, 'Cardiovascular')}</ul>
     <h2>Revenue by month</h2>
     <ul class="months">${Object.keys(months).sort().map(k => `<li><span>${new Date(k + '-01T12:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })}</span><i style="width:${(months[k] / top * 100).toFixed(1)}%"></i><b>${taka(months[k])}</b></li>`).join('') || '<li>No delivered orders yet.</li>'}</ul>
+    ${reports(s)}
     <h2>Orders</h2>
     <div class="scroll" tabindex="0" role="region" aria-label="Orders"><table><thead><tr><th>Order</th><th>Customer</th><th>Medicines</th><th>Total</th><th>Status</th><th>Change to</th></tr></thead><tbody>
       ${[...s.orders].reverse().map(o => `<tr><td><b>${o.id}</b><br><small>${niceDate(o.date, 'short')}</small></td><td>${esc(o.name)}<br><small>${esc(o.phone)}</small></td><td>${o.lines.map(l => `${esc(MED.get(l.id).name)} × ${l.quantity}`).join('<br>')}</td><td>${taka(total(o.lines))}</td><td>${badge(o.status)}</td>

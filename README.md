@@ -15,6 +15,8 @@ The demo runs only in your browser. Press "Use the demo account" on the log in p
 
 ![A category, My orders and the cart on a phone](screenshots/phone.png)
 
+![Admin page with revenue, best sellers and sales by category](screenshots/admin.png)
+
 ## Features
 
 - 144 medicines sold in Bangladesh, in 13 categories
@@ -24,6 +26,7 @@ The demo runs only in your browser. Press "Use the demo account" on the log in p
 - Sign up, log in, shopping cart, and checkout with cash on delivery
 - "My orders" page to follow an order or cancel it before it ships
 - A separate admin page for stock, orders and monthly revenue
+- Admin reports: best sellers, sales by category and medicines expiring soon
 - Labels for prescription medicines, low stock and expired medicines
 - Light and dark mode, and a phone layout
 
