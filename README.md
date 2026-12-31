@@ -1,3 +1,13 @@
+<p align="center"><a href="https://syedtamzidakib.github.io/pharmeasy-showcase/"><img src=".github/readme/cover.png" alt="PharmEasy: an online pharmacy, from the shelf to the front door" width="100%"></a></p>
+
+<p align="center">
+<a href="https://syedtamzidakib.github.io/pharmeasy-showcase/"><img src="https://img.shields.io/badge/Open%20the%20live%20demo-15803d?style=flat-square" alt="Open the live demo"></a>
+<img src="https://img.shields.io/badge/PHP-30363d?style=flat-square&logo=php&logoColor=white" alt="PHP">
+<img src="https://img.shields.io/badge/MySQL-30363d?style=flat-square&logo=mysql&logoColor=white" alt="MySQL">
+<img src="https://img.shields.io/badge/Bootstrap%205-30363d?style=flat-square&logo=bootstrap&logoColor=white" alt="Bootstrap 5">
+<img src="https://img.shields.io/badge/JavaScript-30363d?style=flat-square&logo=javascript&logoColor=white" alt="JavaScript">
+</p>
+
 # PharmEasy
 
 An online pharmacy website built with PHP and MySQL, made as a learning project by Akib and Armaan (Mayer_Dowa_Coders.ltd).
@@ -7,15 +17,18 @@ An online pharmacy website built with PHP and MySQL, made as a learning project 
 
 The demo runs only in your browser. Press "Use the demo account" on the log in page to look around as a customer, or sign up with made-up details. Its orders are pretend, and nothing is sent anywhere.
 
-![PharmEasy homepage with a green capsule track, category buttons and drawn medicine packs](screenshots/home.png)
+| Shop | Dark mode |
+|---|---|
+| ![PharmEasy homepage with a green capsule track, category buttons and drawn medicine packs](screenshots/home.png) | ![Homepage in dark mode](screenshots/home-dark.png) |
+| **On a phone** | **Admin page** |
+| ![A category, My orders and the cart on a phone](screenshots/phone.png) | ![Admin page with revenue, best sellers and sales by category](screenshots/admin.png) |
 
-![Homepage in dark mode](screenshots/home-dark.png)
+<details>
+<summary>See a medicine page</summary>
 
 ![Page for Seclo 20 mg with its price, pack, expiry date and similar medicines](screenshots/medicine.png)
 
-![A category, My orders and the cart on a phone](screenshots/phone.png)
-
-![Admin page with revenue, best sellers and sales by category](screenshots/admin.png)
+</details>
 
 ## Features
 
