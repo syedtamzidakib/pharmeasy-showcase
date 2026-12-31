@@ -57,6 +57,18 @@ function results(s, title, found, now) {
       <label class="sort">Sort by <select id="sort">${Object.entries(SORTS).map(([k, [text]]) => `<option value="${k}" ${k === sort ? 'selected' : ''}>${text}</option>`).join('')}</select></label></div>
     ${list.length ? grid(s, list) : '<p>Nothing matches. Check the spelling, or try the generic name, like Paracetamol.</p><p><a class="back" href="#/">See all medicines</a></p>'}</section>`];
 }
+// "Strip of 10 tablets" at 60 is [6, 'tablet']. Packs differ in size, so prices are compared for one tablet or ml.
+function unitPrice(m) {
+  const [, count, unit] = m.pack.match(/(\d+) (tablet|capsule|ml|g|metered dose|metered spray)s?\b/) ?? [];
+  return unit ? [m.price / count, unit.replace('metered ', '')] : [NaN, ''];
+}
+// The cheapest one with the same generic, strength and type. Tiny differences are only rounding.
+function cheaper(s, m, others) {
+  const [now, unit] = unitPrice(m);
+  const best = others.filter(x => m.strength && x.generic === m.generic && x.strength === m.strength && x.type === m.type
+    && stockOf(s, x.id) && unitPrice(x)[1] === unit && unitPrice(x)[0] < now * .98).sort((a, b) => unitPrice(a)[0] - unitPrice(b)[0])[0];
+  return best ? `<div class="cheaper"><h2>Cheaper option</h2><p><a href="#/m/${best.id}">${esc(best.name)}</a> is ${taka(unitPrice(best)[0])} per ${unit}, not ${taka(now)}. It has the same generic, strength and type. Ask your doctor or pharmacist before you change brand.</p></div>` : '';
+}
 function medicine(s, m) {
   if (!m || s.hidden.includes(m.id)) return plain('Not found', 'That medicine is not in the shop.');
   const others = MEDS.filter(x => x !== m && !s.hidden.includes(x.id));
@@ -66,6 +78,7 @@ function medicine(s, m) {
     <div class="facts"><nav class="crumb" aria-label="You are here"><a href="#/">Home</a><span aria-hidden="true">/</span><a href="${link(m.category)}">${m.category}</a></nav>
       <h1>${esc(m.brand)} <small>${esc(m.strength)}</small></h1><p>${esc(m.generic)}</p>
       <div class="order"><div class="pill"><b>${taka(m.price)}</b>${addButton(s, m)}</div><a class="back" href="#/cart">Go to cart</a></div>
+      ${cheaper(s, m, others)}
       <dl>${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
       <p class="warn">Ask a doctor or pharmacist before you take any medicine.</p></div></div></div>
     ${same.length && near.length

@@ -23,7 +23,7 @@ const CATS = {
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const sign = c => `<svg viewBox="0 0 40 40" aria-hidden="true">${CATS[c][2]}</svg>`;
 const vars = c => `style="--c:${CATS[c][0]};--on:${CATS[c][1]}"`;
-const taka = n => '৳' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+const taka = n => '৳' + n.toLocaleString('en-US', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 });
 
 /* ---------- Pack pictures. Our own shapes, all on a 200 x 200 square. ---------- */
 const pen = document.createElement('canvas').getContext('2d');

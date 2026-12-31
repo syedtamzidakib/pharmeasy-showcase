@@ -20,6 +20,7 @@ The demo runs only in your browser. Press "Use the demo account" on the log in p
 - 144 medicines sold in Bangladesh, in 13 categories
 - Search by brand, generic name or company, and sort by name or price
 - A page for every medicine, with other brands of the same generic
+- A "Cheaper option" when another brand of the same medicine costs less per tablet or ml
 - Sign up, log in, shopping cart, and checkout with cash on delivery
 - "My orders" page to follow an order or cancel it before it ships
 - A separate admin page for stock, orders and monthly revenue
