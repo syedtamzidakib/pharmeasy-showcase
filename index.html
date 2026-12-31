@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PharmEasy demo</title>
+<meta name="description" content="Demo of a student-built online medicine shop. Nothing is sold and orders stay in your browser.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wdth,wght@75..125,300..800&amp;display=swap">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<p class="demo-note">Demo: orders are pretend and stay in this browser. No medicine is sold.</p>
+<header>
+  <div class="page head">
+    <a class="logo" href="#/"><img src="logo.png" alt="PharmEasy home" width="112" height="56"></a>
+    <form id="search" role="search">
+      <input id="term" type="search" placeholder="Medicine or company" aria-label="Search medicines or companies">
+      <button>Search</button>
+    </form>
+    <nav aria-label="Main">
+      <button type="button" data-do="theme">Theme</button>
+      <a href="#/orders">My orders</a>
+      <a href="#/admin">Admin</a>
+      <a href="#/cart">Cart <b id="count">0</b></a>
+    </nav>
+  </div>
+</header>
+<main id="view" tabindex="-1"><noscript><p class="page">This demo needs JavaScript.</p></noscript></main>
+<div id="toast" role="status"></div>
+<footer>
+  <div class="page">
+    <strong>This is a student project. No real medicines are sold.</strong>
+    <p>Made by Akib and Armaan. Not connected to any company with a similar name. Pack pictures are drawings, not real packaging.</p>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="art.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

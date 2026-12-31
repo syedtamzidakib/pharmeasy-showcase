@@ -2,7 +2,9 @@
 
 An online pharmacy website built with PHP and MySQL, made as a learning project by Akib and Armaan.
 
-**Live demo:** coming soon
+**Live demo:** <https://syedtamzidakib.github.io/pharmeasy-showcase/>
+
+The demo runs only in your browser. Its orders are pretend, and nothing is sent anywhere. You can also try the admin page there.
 
 ![PharmEasy homepage with illustrated medicine packs on a green shelf](screenshots/home.png)
 
@@ -36,6 +38,6 @@ An online pharmacy website built with PHP and MySQL, made as a learning project 
 
 ## Status
 
-The project is in active development. Its source code is kept in a private repository.
+The project is in active development. The full PHP and MySQL source code is kept in a private repository. This repository holds only the browser demo, written separately in plain HTML, CSS and JavaScript.
 
 This is a student project. It does not sell real medicines and is not connected to any company with a similar name.
